@@ -1,0 +1,41 @@
+markdown
+# Simulateur DSKY Apollo (AGC) en Gforth
+
+Simulation interactive de l'interface **DSKY** (*Display and Keyboard*) de l'ordinateur de bord du programme Apollo (**Apollo Guidance Computer**), développée en **Gforth**.
+
+## Structure du dépôt
+
+* **`Source-fs/GForth_DSKY_V01.fs`** : Code source complet du simulateur en Gforth.
+* **`Docs/Doc_LienURL_AGS_DSKY.txt`** : Liens et documentation technique autour du simulateur DSKY / AGS.
+* **`EmulateurDSKY/Agc_Apollo.rar`** : Archive de référence du simulateur AGC Apollo.
+
+## Fonctionnalités implémentées
+
+* **Architecture orientée données (`CREATE ... DOES>`)** : Modélisation complète des registres matériels (`PROG`, `VERB`, `NOUN`, `R1`, `R2`, `R3`, voyant d'alarme) en mémoire.
+* **Décodeur d'opcodes (`jump-table`)** : Table de vecteurs d'exécution (`xt`) permettant un routage rapide des commandes.
+* **Gestion native de la base Octale (`BASE`)** : Calcul de somme de contrôle (*Checksum* 15 bits) sur une mémoire simulée (*Core Rope*) avec *Bugger Word*.
+* **Séquences de vol automatisées** :
+  * **Alunissage (`PROG 60` -> `PROG 64`)** : Descente propulsée du module lunaire jusqu'au *Contact Light*.
+  * **Retour sur Terre (`PROG 61` -> `PROG 67`)** : Rentrée atmosphérique, pic thermique et amerrissage (*Splashdown*).
+* **Gestion des alarmes Apollo 11 (`1202` / `1201`)** : Simulation de surcharge de l'Executive, lecture octale (`VERB 05 NOUN 09`) et acquittement (`RSET`).
+
+## Utilisation
+
+Ouvrir Gforth à la racine du projet et exécuter :
+
+```forth
+include Source-fs/GForth_DSKY_V01.fs
+dsky-session
+```
+
+| VERB | NOUN | Action |
+| :--- | :--- | :--- |
+| **`16`** | **`65`** | Affiche l'heure système (Heures, Minutes, Secondes) |
+| **`06`** | **`36`** | Affiche la date système (Jour, Mois, Année) |
+| **`35`** | **`00`** | Test des voyants et afficheurs (`+88888`) |
+| **`91`** | **`00`** | Contrôle d'intégrité mémoire en octal (*Core Rope Checksum*) |
+| **`37`** | **`00`** | Sélection de programme (`60` = Alunissage, `61` = Retour sur Terre) |
+| **`90`** | **`00`** | Simule une surcharge radar (Alarmes `1202` / `1201`) |
+| **`05`** | **`09`** | Affiche les codes d'alarme en octal |
+| **`99`** | **`00`** | Acquitte l'alarme active (`RSET`) |
+| **`00`** | — | Quitte la session interactive |
