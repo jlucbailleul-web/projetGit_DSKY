@@ -39,3 +39,12 @@ dsky-session
 | **`05`** | **`09`** | Affiche les codes d'alarme en octal |
 | **`99`** | **`00`** | Acquitte l'alarme active (`RSET`) |
 | **`00`** | — | Quitte la session interactive |
+
+
+## Structure du dépôt (Architecture Modulaire V02)
+
+* **`Source-fs/dsky_main.fs`** : Point d'entrée principal chargeant les modules.
+* **`Source-fs/01-dsky_hardwares.fs`** : Structure `agc`, mémoire *Core Rope* octale et outils d'affichage.
+* **`Source-fs/02-dsky_commandes.fs`** : Routines système (horloge, date, checksum `V91`, alarmes `1201`/`1202`, `RSET`).
+* **`Source-fs/03-dsky_vols.fs`** : Séquences spatiales automatisées (`P01->P11` Décollage, `P60->P64` Alunissage, `P61->P67` Retour).
+* **`Source-fs/04-dsky_interfaces.fs`** : Décodeur d'opcodes (`jump-table`) et session interactive (`dsky-session`).
