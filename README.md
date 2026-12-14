@@ -48,3 +48,9 @@ dsky-session
 * **`Source-fs/02-dsky_commandes.fs`** : Routines système (horloge, date, checksum `V91`, alarmes `1201`/`1202`, `RSET`).
 * **`Source-fs/03-dsky_vols.fs`** : Séquences spatiales automatisées (`P01->P11` Décollage, `P60->P64` Alunissage, `P61->P67` Retour).
 * **`Source-fs/04-dsky_interfaces.fs`** : Décodeur d'opcodes (`jump-table`) et session interactive (`dsky-session`).
+
+
+#Contenu complet du README.md mis à jour (V03)
+
+Nouveautés V03 intégrées : 
+Décodeur 100 % piloté par table table-commandes, Horloge temps réel fixe 0 0 at-xy et Pilotage Manuel d'alunissage PROG 66) :
