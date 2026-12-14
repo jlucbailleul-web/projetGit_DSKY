@@ -78,12 +78,64 @@
   7800    0 185 11 maj-telemetrie
   cr ." *** ORBITE TERRESTRE ATTEINTE (185 KM - 7800 M/S) ! ***" cr ;
 
+\ --- SEQUENCE D'ALUNISSAGE MANUEL INTERACTIF (PROG 66) ---
+\ R1 = Altitude (m) | R2 = Vitesse de chute (m/s) | R3 = Carburant
+
+variable alt-lm   variable vit-lm   variable carb-lm
+
+: lire-poussee ( -- p )
+  carb-lm @ 0 <= if
+    cr ." [!] RESERVOIRS VIDES ! CHUTE LIBRE..." 800 ms 0 exit
+  then
+  cr s" Poussee moteur (0=coupe, 2=stationnaire, 9=max) : "
+  saisir-code
+  0 max 9 min                     \ Borne entre 0 et 9
+  carb-lm @ min 
+  carb-lm @ 30 <= if
+  cr ." [!] ALERTE CARBURANT : LOW LEVEL (Moins de 30 unites) !"
+  then
+;                 \ Limite au carburant restant
+
+: pilotage-manuel ( -- )
+  16 agc .verb !  68 agc .noun !  66 agc .prog !
+  500 alt-lm !  40 vit-lm !  150 carb-lm !
+  page
+  begin
+    0 0 at-xy
+    ." === PROG 66 : PILOTAGE MANUEL MODULE LUNAIRE (Cible: Vitesse <= 5 m/s) ==="
+    alt-lm @ agc .r1 !
+    vit-lm @ 0 max agc .r2 !
+    carb-lm @ agc .r3 !
+    afficher-ecran
+    alt-lm @ 0 >
+  while
+    lire-poussee                  \ Lit la poussee (p)
+    dup negate carb-lm +!         \ Consomme le carburant (-p)
+    2 swap - vit-lm +!            \ Nouvelle vitesse = vitesse + 2 (gravite) - poussee
+    vit-lm @ negate alt-lm +!     \ Nouvelle altitude = altitude - vitesse
+    alt-lm @ 0 < if 0 alt-lm ! then
+  repeat
+  \ Affichage final au contact du sol
+  0 0 at-xy
+  ." === PROG 66 : CONTACT LUNAIRE !                                         ==="
+  0 agc .r1 !  vit-lm @ 0 max agc .r2 !  carb-lm @ agc .r3 !
+  afficher-ecran
+  vit-lm @ 5 <= if
+    cr ." *** CONTACT LIGHT ! ALUNISSAGE REUSSI EN DOUCEUR (" vit-lm @ . ." m/s) ! ***"
+  else
+    cr ." *** CRASH LUNAIRE ! VITESSE TROP ELEVEE (" vit-lm @ . ." m/s) ! ***"
+  then cr 
+;
+
+
+
 : cmd-programme ( -- )
   cr s" PROG NUM : " saisir-code
   dup agc .prog !
-  dup 01 = if drop sequence-decollage   exit then
+  dup 01 = if drop sequence-decollage  exit then
   dup 60 = if drop sequence-alunissage exit then
-      61 = if      sequence-retour          then 
+  dup 61 = if drop sequence-retour     exit then 
+      66 = if      pilotage-manuel          then  
 ;
 
 

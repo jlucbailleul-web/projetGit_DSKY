@@ -28,6 +28,19 @@
 : cmd-heure ( -- )
   time&date 2drop drop
   agc .r1 !  agc .r2 !  agc .r3 ! ;
+  
+: cmd-heure-live ( -- )
+  page
+  begin
+    0 0 at-xy
+	cr ." [MONITORING TEMPS REEL - Appuyez sur une touche pour stopper]"
+    cmd-heure
+    afficher-ecran
+    1000 ms
+    key?
+  until
+  key drop 
+;
 
 : cmd-date ( -- )
   time&date
