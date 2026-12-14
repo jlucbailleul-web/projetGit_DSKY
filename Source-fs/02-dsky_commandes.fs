@@ -3,23 +3,48 @@
 \ ==============================================================================
 
 
+defer afficher-ecran
 
-
-
-: afficher-ecran ( -- )
+: ecran-classique ( -- )
   cr ." +-------------------+"
-    agc .alarme @ 1 = if
-      cr ." | [!] PROG ALARM [!]|"
-    else
-      cr ." |   STATUS : NOMINAL|"
-  then	  
+  agc .alarme @ 1 = if
+    cr ." | [!] PROG ALARM [!]|"
+  else
+    cr ." |   STATUS : NOMINAL|"
+  then
   cr ." | PROG : " agc .prog @ 2 .r ."         |"
   cr ." | VERB : " agc .verb @ 2 .r ."  NOUN: " agc .noun @ 2 .r ." |"
   cr ." +-------------------+"
   cr ." | R1 : +" agc .r1 @ .registre ."       |"
   cr ." | R2 : +" agc .r2 @ .registre ."       |"
   cr ." | R3 : +" agc .r3 @ .registre ."       |"
-  cr ." +-------------------+" cr ;
+  cr ." +-------------------+" cr 
+;
+
+
+: ecran-compact ( -- )
+  cr ." [P:" agc .prog @ 2 .r
+  ."  V:" agc .verb @ 2 .r
+  ."  N:" agc .noun @ 2 .r ." ] "
+  ." R1:+" agc .r1 @ .registre
+  ."  R2:+" agc .r2 @ .registre
+  ."  R3:+" agc .r3 @ .registre
+  agc .alarme @ 1 = if ."  [!] ALARM [!]" then cr 
+;
+
+\ Branchement par defaut sur l'ecran classique 
+' ecran-classique is afficher-ecran
+
+\ Commandes DSKY pour changer d'ecran a chaud :
+: cmd-mode-classique ( -- )
+  ['] ecran-classique is afficher-ecran
+  cr ." >>> AFFICHAGE : MODE CLASSIQUE ACTIVE <<<" 
+;
+
+: cmd-mode-compact ( -- )
+  ['] ecran-compact is afficher-ecran
+  cr ." >>> AFFICHAGE : MODE COMPACT TELEMETRIE ACTIVE <<<" 
+;
 
 \ --- 3. COMMANDES DSKY CLASSIQUES ---
 : cmd-inconnue ( -- )

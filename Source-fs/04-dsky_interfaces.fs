@@ -14,7 +14,9 @@ create table-commandes
    90 ,   00 ,   ' cmd-surcharge ,
    05 ,   09 ,   ' cmd-lire-alarme ,
    99 ,   00 ,   ' cmd-rset ,
-   -1 ,   -1 ,   ' cmd-inconnue ,   \ Marqueur de fin de table (sentinelle)
+   21 ,   00 ,   ' cmd-mode-classique ,
+   22 ,   00 ,   ' cmd-mode-compact ,  
+  -1 ,   -1 ,   ' cmd-inconnue ,   \ Marqueur de fin de table (sentinelle)
    
 \ Moteur de recherche dans la table (parcourt de 3 cellules en 3 cellules)
 : executer-opcode ( verb noun -- )
