@@ -8,29 +8,31 @@ defer afficher-ecran
 : ecran-classique ( -- )
   cr ." +-------------------+"
   agc .alarme @ 1 = if
-    cr ." | [!] PROG ALARM [!]|"
+    cr ." | " couleur-rouge ." [!] PROG ALARM [!]" couleur-reset ." |"
   else
-    cr ." |   STATUS : NOMINAL|"
+    cr ." |   STATUS : " couleur-vert ." NOMINAL" couleur-reset ." |"
   then
-  cr ." | PROG : " agc .prog @ 2 .r ."         |"
-  cr ." | VERB : " agc .verb @ 2 .r ."  NOUN: " agc .noun @ 2 .r ." |"
+  cr ." | PROG : " couleur-vert agc .prog @ 2 .r couleur-reset ."         |"
+  cr ." | VERB : " couleur-vert agc .verb @ 2 .r couleur-reset
+     ."  NOUN: " couleur-vert agc .noun @ 2 .r couleur-reset ." |"
   cr ." +-------------------+"
-  cr ." | R1 : +" agc .r1 @ .registre ."       |"
-  cr ." | R2 : +" agc .r2 @ .registre ."       |"
-  cr ." | R3 : +" agc .r3 @ .registre ."       |"
+  cr ." | R1 : " couleur-vert ." +" agc .r1 @ .registre couleur-reset ."       |"
+  cr ." | R2 : " couleur-vert ." +" agc .r2 @ .registre couleur-reset ."       |"
+  cr ." | R3 : " couleur-vert ." +" agc .r3 @ .registre couleur-reset ."       |"
   cr ." +-------------------+" cr 
 ;
 
 
 : ecran-compact ( -- )
-  cr ." [P:" agc .prog @ 2 .r
-  ."  V:" agc .verb @ 2 .r
-  ."  N:" agc .noun @ 2 .r ." ] "
-  ." R1:+" agc .r1 @ .registre
-  ."  R2:+" agc .r2 @ .registre
-  ."  R3:+" agc .r3 @ .registre
-  agc .alarme @ 1 = if ."  [!] ALARM [!]" then cr 
+  cr ." [P:" couleur-vert agc .prog @ 2 .r couleur-reset
+  ."  V:" couleur-vert agc .verb @ 2 .r couleur-reset
+  ."  N:" couleur-vert agc .noun @ 2 .r couleur-reset ." ] "
+  ." R1:" couleur-vert ." +" agc .r1 @ .registre couleur-reset
+  ."  R2:" couleur-vert ." +" agc .r2 @ .registre couleur-reset
+  ."  R3:" couleur-vert ." +" agc .r3 @ .registre couleur-reset
+  agc .alarme @ 1 = if couleur-rouge ."  [!] ALARM [!]" couleur-reset then cr 
 ;
+
 
 \ Branchement par defaut sur l'ecran classique 
 ' ecran-classique is afficher-ecran

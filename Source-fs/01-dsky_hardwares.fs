@@ -29,6 +29,8 @@ create core-rope
     00003 ,  12345 ,  00001 ,  01472 ,
     00000 ,  00000 ,  00000 ,  63734 ,
   decimal
+ 
+ 
 
 \ --- 2. OUTILS D'AFFICHAGE & SAISIE ---
 : saisir-code ( c-addr u -- n )
@@ -43,4 +45,18 @@ create core-rope
   base @ >R 8 base ! .dsky R> base ! ;
 
 : .registre ( n -- )
-  agc .verb @ 05 = if .octal-dsky else .dsky then ;
+  agc .verb @ 05 = if .octal-dsky else .dsky then 
+;
+
+
+\ --- OUTILS COULEUR ANSI VIA SYSTEM (CONTOURNE LE FILTRE CYGWIN DE GFORTH) ---
+\ : couleur-vert  ( -- )  s" printf '\033[92m'" system ;
+\ : couleur-jaune ( -- )  s" printf '\033[93m'" system ;
+\ : couleur-rouge ( -- )  s" printf '\033[91m'" system ;
+\ : couleur-reset ( -- )  s" printf '\033[0m'"  system ;
+
+\ --- OUTILS COULEUR (DESACTIVES POUR COMPATIBILITE GFORTH 0.7.0 WINDOWS) ---
+: couleur-vert  ( -- ) ;
+: couleur-jaune ( -- ) ;
+: couleur-rouge ( -- ) ;
+: couleur-reset ( -- ) ;
