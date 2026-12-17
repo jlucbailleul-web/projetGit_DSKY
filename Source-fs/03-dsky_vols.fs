@@ -130,6 +130,7 @@ variable alt-lm   variable vit-lm   variable carb-lm
 
 
 : cmd-programme ( -- )
+  0 horloge-active !
   cr s" PROG NUM : " saisir-code
   dup agc .prog !
   dup 01 = if drop sequence-decollage  exit then

@@ -2,6 +2,12 @@
 \ SIMULATEUR DSKY APOLLO (AGC) EN GFORTH - AVEC SEQUENCE D'ALUNISSAGE P60 -> P64
 \ ==============================================================================
 
+decimal
+require tasker.fs
+
+64 64 newtask constant tache-horloge
+variable horloge-active   0 horloge-active !
+
 
 defer afficher-ecran
 
@@ -56,17 +62,41 @@ defer afficher-ecran
   time&date 2drop drop
   agc .r1 !  agc .r2 !  agc .r3 ! ;
   
-: cmd-heure-live ( -- )
-  page
-  begin
-    0 0 at-xy
-	cr ." [MONITORING TEMPS REEL - Appuyez sur une touche pour stopper]"
+/ : cmd-heure-live ( -- )
+/  page
+ / begin
+/    0 0 at-xy
+/	cr ." [MONITORING TEMPS REEL - Appuyez sur une touche pour stopper]"
+/    cmd-heure
+/    afficher-ecran
+/    1000 ms
+/    key?
+/  until
+/  key drop 
+/ ;
+
+
+: job-horloge ( -- )
+  horloge-active @ if
     cmd-heure
+    0 0 at-xy
+    ." [MONITORING V16 N65 EN ARRIERE-PLAN - Tapez VERB 34 pour stopper]"
     afficher-ecran
-    1000 ms
-    key?
-  until
-  key drop 
+    curseur-x @ curseur-y @ at-xy
+  then 
+;
+
+' job-horloge is tache-fond
+
+: cmd-heure-bg-on ( -- )
+  page
+  1 horloge-active !
+  0 11 at-xy 
+;
+
+: cmd-heure-bg-off ( -- )
+  0 horloge-active !
+  0 11 at-xy ." >>> MONITORING ARRIERE-PLAN ARRETE (V34) <<<     
 ;
 
 : cmd-date ( -- )
