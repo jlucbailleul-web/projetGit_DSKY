@@ -54,3 +54,26 @@ dsky-session
 
 Nouveautés V03 intégrées : 
 Décodeur 100 % piloté par table table-commandes, Horloge temps réel fixe 0 0 at-xy et Pilotage Manuel d'alunissage PROG 66) :
+
+
+# Simulateur DSKY Apollo (AGC) en Gforth (V05)
+
+Simulateur interactif de l'ordinateur de bord **AGC / DSKY** des missions Apollo développé en **Gforth**.
+
+## Architecture Modulaire (`Source-fs/`)
+
+* **`dsky_main.fs`** : Point d'entrée principal chargeant les 4 modules.
+* **`01-dsky_hardwares.fs`** : Structure `agc`, mémoire octale, ordonnanceur coopératif (`pause`) et saisie non bloquante.
+* **`02-dsky_commandes.fs`** : Affichage polymorphe (`DEFER` / `IS`), horloge temps réel en arrière-plan, checksum `V91`, alarmes `1201`/`1202` et `RSET`.
+* **`03-dsky_vols.fs`** : Séquences spatiales (`P01->P11` Décollage Saturn V, `P60->P64` Alunissage auto, `P66` Pilotage manuel, `P61->P67` Retour Terre).
+* **`04-dsky_interfaces.fs`** : Décodeur d'opcodes 100 % piloté par table (`table-commandes`) et boucle interactive (`dsky-session`).
+
+## Commandes DSKY principales
+
+* **`VERB 16 NOUN 65`** : Lancer l'horloge temps réel en arrière-plan (multitâche coopératif).
+* **`VERB 34 NOUN 00`** : Arrêter le monitoring en arrière-plan.
+* **`VERB 21` / `VERB 22` (`NOUN 00`)** : Basculer entre l'affichage Classique et l'affichage Compact.
+* **`VERB 37 NOUN 00`** : Sélectionner un programme de vol (`01` Décollage, `60` Lune auto, `66` Lune manuel, `61` Retour Terre).
+* **`VERB 90` / `05 09` / `99` (`NOUN 00`)** : Simuler, lire et acquitter (`RSET`) les alarmes `1202` / `1201`.
+
+## Genèse & Crédits
