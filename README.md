@@ -1,8 +1,8 @@
 
-
 <p align="center">
-  <img src="Docs/apollo11-logo.png" alt="Écusson Mission Apollo 11" width="180">
+   <img src="Docs/apollo11-logo.png" alt="Écusson Mission Apollo 11" width="180">
 </p>
+
 
 # Simulateur DSKY Apollo (AGC) en Gforth
 
@@ -74,6 +74,12 @@ Simulateur interactif de l'ordinateur de bord **AGC / DSKY** des missions Apollo
 * **`04-dsky_interfaces.fs`** : Décodeur d'opcodes 100 % piloté par table (`table-commandes`) et boucle interactive (`dsky-session`).
 
 ## Commandes DSKY principales
+
+### Aperçu du simulateur en action (Mode Phosphore)
+
+<p align="center">
+  <img src="Docs/DSKY_Ecran_1665_3400.png" alt="Écran horloge VERB 16 NOUN 65 puis VERB 34 NOUN 00" width="600">
+</p>
 
 * **`VERB 16 NOUN 65`** : Lancer l'horloge temps réel en arrière-plan (multitâche coopératif).
 * **`VERB 34 NOUN 00`** : Arrêter le monitoring en arrière-plan.
