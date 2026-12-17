@@ -1,4 +1,9 @@
-markdown
+
+
+<p align="center">
+  <img src="Docs/apollo11-logo.png" alt="Écusson Mission Apollo 11" width="180">
+</p>
+
 # Simulateur DSKY Apollo (AGC) en Gforth
 
 Simulation interactive de l'interface **DSKY** (*Display and Keyboard*) de l'ordinateur de bord du programme Apollo (**Apollo Guidance Computer**), développée en **Gforth**.
@@ -77,3 +82,7 @@ Simulateur interactif de l'ordinateur de bord **AGC / DSKY** des missions Apollo
 * **`VERB 90` / `05 09` / `99` (`NOUN 00`)** : Simuler, lire et acquitter (`RSET`) les alarmes `1202` / `1201`.
 
 ## Genèse & Crédits
+
+Projet conçu, structuré et testé par **Jean-Luc Bailleul (`jlucbailleul-web`)** en binôme de programmation assistée avec l'IA **Gemini (Google)**, dans une démarche d'exploration pédagogique du langage Forth et de l'informatique spatiale Apollo
+
+
